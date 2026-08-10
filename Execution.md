@@ -127,5 +127,5 @@ Referências: [guia Nextflow](https://github.com/GMiguelAlves/HelixForge/blob/ma
 [`nextflow_schema.json`](https://github.com/GMiguelAlves/HelixForge/blob/master/nextflow_schema.json) e
 [perfis](https://github.com/GMiguelAlves/HelixForge/tree/master/profiles).
 
-Próximo: [Layout e testes](Repository-Layout-and-Testing.md) ·
-[Guia de desenvolvimento](Development-Guide.md)
+Próximo: [Layout e testes](/GMiguelAlves/HelixForge/wiki/Repository-Layout-and-Testing) ·
+[Guia de desenvolvimento](/GMiguelAlves/HelixForge/wiki/Development-Guide)

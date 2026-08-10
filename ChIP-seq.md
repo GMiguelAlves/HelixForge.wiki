@@ -2,7 +2,7 @@
 
 O ChIP-seq possui estágios nativos selecionáveis desde metadata/QC até o
 relatório. O modo `full`, porém, ainda executa o grafo legado; ele não é um
-atalho para todos os modos nativos. Consulte [Modos de workflow](Workflow-Modes.md).
+atalho para todos os modos nativos. Consulte [Modos de workflow](/GMiguelAlves/HelixForge/wiki/Workflow-Modes).
 
 > A presença do DAG funcional não equivale à conclusão da validação científica
 > final. As comparações que exigem dados e runtime HPC permanecem no
@@ -124,5 +124,5 @@ peaks, annotation ou tracks.
 - [Track Generation](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/track_generation_api.md)
 - [Report](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/chipseq_report_api.md)
 
-Próximo: [Execução](Execution.md) · [Desenvolvimento](Development-Guide.md) ·
-[Migração e legado](Migration-and-Legacy.md)
+Próximo: [Execução](/GMiguelAlves/HelixForge/wiki/Execution) · [Desenvolvimento](/GMiguelAlves/HelixForge/wiki/Development-Guide) ·
+[Migração e legado](/GMiguelAlves/HelixForge/wiki/Migration-and-Legacy)

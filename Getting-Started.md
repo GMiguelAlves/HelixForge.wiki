@@ -88,4 +88,4 @@ continuam compatíveis com a chave de cache:
 nextflow run . -profile local --workflow rnaseq -resume
 ```
 
-Consulte [Execução](Execution.md) antes de usar containers, Conda ou Slurm.
+Consulte [Execução](/GMiguelAlves/HelixForge/wiki/Execution) antes de usar containers, Conda ou Slurm.

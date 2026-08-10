@@ -35,7 +35,7 @@ implementa. Exemplos:
 - IDR não possui fallback equivalente;
 - `full` ChIP-seq é explicitamente legado.
 
-Confira [Modos de workflow](Workflow-Modes.md) antes de desligar uma flag. Não
+Confira [Modos de workflow](/GMiguelAlves/HelixForge/wiki/Workflow-Modes) antes de desligar uma flag. Não
 presuma simetria entre estágios.
 
 ## Código preservado
@@ -70,4 +70,4 @@ Referências: [auditoria de consolidação](https://github.com/GMiguelAlves/Heli
 [análise legada ChIP-seq](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/chipseq-legacy-analysis.md) e
 [mapeamento de scripts](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/script-mapping.md).
 
-Voltar: [Home](Home.md) · [Arquitetura](Architecture-Overview.md)
+Voltar: [Home](/GMiguelAlves/HelixForge/wiki) · [Arquitetura](/GMiguelAlves/HelixForge/wiki/Architecture-Overview)

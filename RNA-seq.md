@@ -3,7 +3,7 @@
 O workflow RNA-seq combina adapters de compatibilidade nas fronteiras de
 entrada com APIs nativas para QC, alinhamento, quantificação, importação e
 expressão diferencial. A seleção do estágio é feita por
-`--rnaseq_run_mode`; consulte [Modos de workflow](Workflow-Modes.md).
+`--rnaseq_run_mode`; consulte [Modos de workflow](/GMiguelAlves/HelixForge/wiki/Workflow-Modes).
 
 > O estado "nativo" descreve a implementação e a interface. Não constitui,
 > por si só, equivalência científica completa com o pipeline legado. A
@@ -120,5 +120,5 @@ correction e relatório RNA continuam nas fronteiras legadas documentadas.
 - [Differential Expression API](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/differential_expression_api.md)
 - [Implementação RNA-seq nativa](https://github.com/GMiguelAlves/HelixForge/tree/master/subworkflows/local/rnaseq)
 
-Próximo: [ChIP-seq](ChIP-seq.md) · [Execução](Execution.md) ·
-[Manifests e provenance](Manifests-and-Provenance.md)
+Próximo: [ChIP-seq](/GMiguelAlves/HelixForge/wiki/ChIP-seq) · [Execução](/GMiguelAlves/HelixForge/wiki/Execution) ·
+[Manifests e provenance](/GMiguelAlves/HelixForge/wiki/Manifests-and-Provenance)

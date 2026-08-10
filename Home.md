@@ -43,13 +43,13 @@ API semântica conjunta de artefatos.
 
 ## Por onde começar
 
-- [Primeiros passos](Getting-Started.md): instalação, configuração e primeiro comando.
-- [Arquitetura](Architecture-Overview.md): workflows, subworkflows, APIs e providers.
-- [Modos de workflow](Workflow-Modes.md): o que cada modo realmente executa.
-- [RNA-seq](RNA-seq.md) e [ChIP-seq](ChIP-seq.md): DAGs e camadas implementadas.
-- [Execução](Execution.md): local, containers, Conda e Slurm.
-- [Desenvolvimento](Development-Guide.md): como estender a implementação sem quebrar contratos.
-- [Migração e legado](Migration-and-Legacy.md): limites atuais e fallbacks.
+- [Primeiros passos](/GMiguelAlves/HelixForge/wiki/Getting-Started): instalação, configuração e primeiro comando.
+- [Arquitetura](/GMiguelAlves/HelixForge/wiki/Architecture-Overview): workflows, subworkflows, APIs e providers.
+- [Modos de workflow](/GMiguelAlves/HelixForge/wiki/Workflow-Modes): o que cada modo realmente executa.
+- [RNA-seq](/GMiguelAlves/HelixForge/wiki/RNA-seq) e [ChIP-seq](/GMiguelAlves/HelixForge/wiki/ChIP-seq): DAGs e camadas implementadas.
+- [Execução](/GMiguelAlves/HelixForge/wiki/Execution): local, containers, Conda e Slurm.
+- [Desenvolvimento](/GMiguelAlves/HelixForge/wiki/Development-Guide): como estender a implementação sem quebrar contratos.
+- [Migração e legado](/GMiguelAlves/HelixForge/wiki/Migration-and-Legacy): limites atuais e fallbacks.
 
 Referências técnicas: [arquitetura](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/architecture.md),
 [contrato de módulos](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/module_contracts.md) e

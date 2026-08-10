@@ -68,4 +68,4 @@ ambientes pesados implicitamente.
 Referências: [arquitetura](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/architecture.md),
 [contratos](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/module_contracts.md),
 [mapeamento de scripts](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/script-mapping.md) e
-[APIs e contratos](APIs-and-Contracts.md).
+[APIs e contratos](/GMiguelAlves/HelixForge/wiki/APIs-and-Contracts).

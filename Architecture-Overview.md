@@ -61,7 +61,7 @@ entradas explícitas ou continuam no `pipeline_config.sh` autoritativo.
   possuem adapters/wrappers.
 - IDR valida a requisição, mas o provider estatístico está `not_implemented`.
 
-Esses limites estão detalhados em [Migração e legado](Migration-and-Legacy.md).
+Esses limites estão detalhados em [Migração e legado](/GMiguelAlves/HelixForge/wiki/Migration-and-Legacy).
 
 Referências: [arquitetura técnica](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/architecture.md),
 [contratos de módulos](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/module_contracts.md) e
