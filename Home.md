@@ -1,23 +1,18 @@
 # HelixForge
 
-HelixForge é um framework de workflows bioinformáticos baseado em Nextflow
-DSL2. Ele organiza análises de RNA-seq, ChIP-seq e integração, preservando a
-lógica científica e os formatos dos pipelines existentes enquanto componentes
-legados são migrados gradualmente para processos nativos, reutilizáveis e
-rastreáveis.
+HelixForge é um framework reprodutível em Nextflow DSL2 para RNA-seq,
+ChIP-seq e integração de evidências moleculares entre ensaios. A versão
+candidata v1 consolida workflows nativos, contratos científicos explícitos,
+proveniência e saídas determinísticas.
 
-RNA-seq possui camadas nativas de QC, alinhamento, quantificação, importação e
-expressão diferencial. ChIP-seq possui modos nativos desde QC e alinhamento até
-processamento de BAM, picos, QC de picos, consenso, binding diferencial,
-anotação, tracks e relatório. O workflow Integrative e algumas fronteiras de
-compatibilidade ainda utilizam o legado.
+## Workflows públicos
 
-> A arquitetura está consolidada, mas a equivalência científica completa entre
-> os caminhos nativo e legado ainda depende do plano de validação final. Esta
-> Wiki não classifica o projeto como cientificamente validado ou pronto para
-> produção/publicação.
-
-## Visão do sistema
+| Workflow | Caminho principal | Contrato terminal |
+|---|---|---|
+| RNA-seq | QC → Salmon → tximport → DESeq2 → relatórios | `rnaseq_run_manifest.json` |
+| ChIP-seq | QC → Bowtie2 → BAM processing → MACS3 → QC/consenso ou IDR → binding diferencial → anotação/tracks → relatório | `chipseq_run_manifest.json` |
+| Integrative | manifests RNA/ChIP → harmonização → integração → priorização → interpretação funcional → relatório | `integrative_run_manifest.json` |
+| All | RNA-seq e ChIP-seq independentes, seguidos por Integrative | os três manifests |
 
 ```mermaid
 flowchart TB
@@ -27,30 +22,29 @@ flowchart TB
     MAIN --> ALL["all"]
     ALL --> RNA
     ALL --> CHIP
-    RNA --> GATE["barreira de conclusão"]
-    CHIP --> GATE
-    GATE --> INT
-
-    RNA --> APIS["APIs nativas"]
-    CHIP --> APIS
-    APIS --> MAN["manifests + provenance"]
-    INT --> LEG["fronteira legada"]
+    RNA --> RM["RNA terminal manifest"]
+    CHIP --> CM["ChIP terminal manifest"]
+    RM --> INT
+    CM --> INT
+    INT --> IM["Integrative terminal manifest"]
 ```
 
-No modo `all`, RNA-seq e ChIP-seq iniciam de forma independente. Seus canais de
-conclusão sincronizam o início do Integrative; eles ainda não constituem uma
-API semântica conjunta de artefatos.
+Salmon é o provider RNA-seq certificado para produção. STAR implementa a
+Alignment API, mas permanece experimental e nunca é selecionado implicitamente.
+IDR é um ramo ChIP-seq opcional para exatamente duas réplicas biológicas
+compatíveis.
 
-## Por onde começar
+## Comece aqui
 
-- [Primeiros passos](/GMiguelAlves/HelixForge/wiki/Getting-Started): instalação, configuração e primeiro comando.
-- [Arquitetura](/GMiguelAlves/HelixForge/wiki/Architecture-Overview): workflows, subworkflows, APIs e providers.
-- [Modos de workflow](/GMiguelAlves/HelixForge/wiki/Workflow-Modes): o que cada modo realmente executa.
-- [RNA-seq](/GMiguelAlves/HelixForge/wiki/RNA-seq) e [ChIP-seq](/GMiguelAlves/HelixForge/wiki/ChIP-seq): DAGs e camadas implementadas.
-- [Execução](/GMiguelAlves/HelixForge/wiki/Execution): local, containers, Conda e Slurm.
-- [Desenvolvimento](/GMiguelAlves/HelixForge/wiki/Development-Guide): como estender a implementação sem quebrar contratos.
-- [Migração e legado](/GMiguelAlves/HelixForge/wiki/Migration-and-Legacy): limites atuais e fallbacks.
+- [Primeiros passos](Getting-Started)
+- [Arquitetura](Architecture-Overview)
+- [Workflows e modos](Workflow-Modes)
+- [RNA-seq](RNA-seq), [ChIP-seq](ChIP-seq) e [Integrative](Integrative)
+- [Execução](Execution)
+- [Manifests e proveniência](Manifests-and-Provenance)
+- [Migração para v1 e legado](Migration-and-Legacy)
 
-Referências técnicas: [arquitetura](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/architecture.md),
-[contrato de módulos](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/module_contracts.md) e
-[plano de validação final](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/final-validation-plan.md).
+O repositório é a fonte versionada de verdade. Consulte também o
+[índice completo da documentação](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/index.md),
+as [limitações atuais](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/limitations.md)
+e o [roadmap científico](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/roadmap.md).

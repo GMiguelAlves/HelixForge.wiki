@@ -1,23 +1,31 @@
 ## HelixForge
 
-- [Início](/GMiguelAlves/HelixForge/wiki)
-- [Primeiros passos](/GMiguelAlves/HelixForge/wiki/Getting-Started)
+- [Início](Home)
+- [Primeiros passos](Getting-Started)
 
 ## Arquitetura
 
-- [Visão geral](/GMiguelAlves/HelixForge/wiki/Architecture-Overview)
-- [Modos de workflow](/GMiguelAlves/HelixForge/wiki/Workflow-Modes)
-- [APIs e contratos](/GMiguelAlves/HelixForge/wiki/APIs-and-Contracts)
-- [Manifests e provenance](/GMiguelAlves/HelixForge/wiki/Manifests-and-Provenance)
+- [Visão geral](Architecture-Overview)
+- [Workflows e modos](Workflow-Modes)
+- [APIs e contratos](APIs-and-Contracts)
+- [Manifests e proveniência](Manifests-and-Provenance)
 
 ## Workflows
 
-- [RNA-seq](/GMiguelAlves/HelixForge/wiki/RNA-seq)
-- [ChIP-seq](/GMiguelAlves/HelixForge/wiki/ChIP-seq)
+- [RNA-seq](RNA-seq)
+- [ChIP-seq](ChIP-seq)
+- [Integrative](Integrative)
 
 ## Operação e desenvolvimento
 
-- [Execução](/GMiguelAlves/HelixForge/wiki/Execution)
-- [Estrutura e testes](/GMiguelAlves/HelixForge/wiki/Repository-Layout-and-Testing)
-- [Guia de desenvolvimento](/GMiguelAlves/HelixForge/wiki/Development-Guide)
-- [Migração e legado](/GMiguelAlves/HelixForge/wiki/Migration-and-Legacy)
+- [Execução](Execution)
+- [Estrutura e testes](Repository-Layout-and-Testing)
+- [Guia de desenvolvimento](Development-Guide)
+- [Migração para v1 e legado](Migration-and-Legacy)
+
+## Referência
+
+- [Documentação completa](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/index.md)
+- [Limitações](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/limitations.md)
+- [Roadmap](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/roadmap.md)
+- [Licença](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/licensing.md)

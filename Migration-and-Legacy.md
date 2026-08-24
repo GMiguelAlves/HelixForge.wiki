@@ -1,73 +1,28 @@
-# Migração e legado
+# Migração para v1 e legado
 
-O HelixForge migra de orquestradores Bash/R/Python para processos Nextflow DSL2
-incrementalmente. A arquitetura nativa é o destino; o legado permanece como
-baseline histórico, fallback onde suportado e material para regressão.
+A migração nativa foi concluída para os três workflows. A árvore ativa não
+contém coordenadores executáveis nem fallbacks legados. Implementações
+históricas permanecem disponíveis somente em tags imutáveis:
 
-## Estado atual
+- `rnaseq-legacy-v1.0.0`;
+- `chipseq-legacy-v1.0.0`;
+- `integrative-legacy-v1.0.0`.
 
-| Área | Estado resumido |
-|---|---|
-| RNA-seq QC | nativo; download/metadata/planning ainda usam adapters |
-| RNA-seq alignment | STAR nativo sob a Alignment API |
-| RNA-seq quantification | Salmon nativo sob a Quantification API |
-| RNA-seq import | providers Salmon/STAR nativos |
-| RNA-seq DE | DESeq2 Wald nativo; batch/report preservam fronteiras legadas |
-| ChIP-seq foundation | metadata, QC, Bowtie2 e BAM processing nativos por modos |
-| ChIP-seq peaks/QC | MACS3, FRiP e estatísticas nativos |
-| ChIP-seq consensus | union, intersection e replicate support nativos |
-| ChIP-seq IDR | validação e provenance presentes; cálculo `not_implemented` |
-| ChIP-seq downstream | differential binding, annotation, tracks e report nativos como modos explícitos |
-| ChIP-seq `full` | grafo legado |
-| Integrative | legado |
-| Workflow `all` | coordena conclusão; não implementa uma API integrativa semântica |
+Essas tags são referências de auditoria e regressão, não caminhos suportados
+no workflow atual. Fixtures e produtos golden revisados podem permanecer na
+árvore como oráculos de regressão sem reintroduzir os coordenadores antigos.
 
-## Fallback não é uniforme
+## Mudanças de uso relevantes
 
-Flags `native_* = false` selecionam fallback somente onde o workflow o
-implementa. Exemplos:
+- dados devem existir localmente; download saiu do DAG científico;
+- Salmon é o caminho RNA-seq de produção, STAR é experimental;
+- Import e designs/contrasts estatísticos são políticas explícitas;
+- batch entra no modelo, não em uma correção automática da matriz inferencial;
+- `chipseq_run_mode=full` é totalmente nativo e IDR é opcional;
+- Integrative consome manifests terminais e policies versionadas, não
+  diretórios arbitrários do legado;
+- consumers usam papéis semânticos dos manifests, não nomes internos de paths.
 
-- RNA QC false chama o QC legado;
-- RNA DE false chama DEG legado;
-- RNA Import false não possui fallback suportado;
-- modos ChIP-seq podem chamar passos legados específicos ou o grafo legado,
-  dependendo do estágio;
-- IDR não possui fallback equivalente;
-- `full` ChIP-seq é explicitamente legado.
-
-Confira [Modos de workflow](/GMiguelAlves/HelixForge/wiki/Workflow-Modes) antes de desligar uma flag. Não
-presuma simetria entre estágios.
-
-## Código preservado
-
-Os arquivos em `pipelines/rnaseq/legacy/`, `pipelines/chipseq/legacy/` e
-`pipelines/integrative/legacy/` continuam executáveis e não devem ser
-reescritos durante a migração. Adapters podem consumir sua configuração e
-chamar seus scripts sem transferir a submissão de jobs para dentro dos módulos
-nativos.
-
-Remoção definitiva, equivalência científica e benchmark final só serão
-decididos depois da execução do
-[plano de validação final](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/final-validation-plan.md).
-
-## Divergências documentais conhecidas
-
-- documentos antigos usam “validation” para testes isolados ou regressões de
-  módulo; isso não representa a validação científica consolidada;
-- alguns textos RNA-seq anteriores ainda descrevem Import ou DE como wrappers,
-  enquanto o código atual possui providers nativos;
-- “DAG funcional ChIP-seq completo” descreve a disponibilidade dos modos
-  nativos, não o comportamento do modo `full`;
-- containers de alguns providers ChIP-seq continuam sem imagem fixada e sua
-  validação de runtime foi adiada explicitamente.
-
-Quando houver conflito, use esta ordem: workflow/código atual, contrato atual e
-documentação arquitetural mais recente. Registre a divergência; não invente uma
-reconciliação.
-
-Referências: [auditoria de consolidação](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/architecture-consolidation-audit.md),
-[limitações](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/limitations.md),
-[análise legada ChIP-seq](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/chipseq-legacy-analysis.md) e
-[mapeamento de scripts](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/script-mapping.md).
-
-Voltar: [Home](/GMiguelAlves/HelixForge/wiki) · [Arquitetura](/GMiguelAlves/HelixForge/wiki/Architecture-Overview)
+Consulte [Migrating to v1](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/migrating-to-v1.md),
+o [relatório de validação final](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/final-validation-report.md)
+e as [limitações](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/limitations.md).

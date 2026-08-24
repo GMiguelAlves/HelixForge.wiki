@@ -1,54 +1,48 @@
-# Modos de workflow
+# Workflows e modos
 
-O workflow de topo é selecionado por `--workflow rnaseq|chipseq|integrative|all`.
-RNA-seq e ChIP-seq possuem parâmetros próprios de estágio.
+O ponto de entrada público é `--workflow rnaseq|chipseq|integrative|all`.
 
 ## RNA-seq
 
-`--rnaseq_run_mode` aceita os modos e aliases abaixo.
+| Modo | Resultado |
+|---|---|
+| `qc` | FastQC, Trim Galore, merge e MultiQC |
+| `alignment` | provider STAR experimental |
+| `quant` / `quantification` | índice e quantificação Salmon |
+| `import` | matrizes gene-level pela Import API |
+| `de` / `differential_expression` | modelo e contrasts DESeq2 |
+| `report` | relatório nativo de genes candidatos |
+| `full` | caminho de produção completo e manifest terminal |
 
-| Modo | Execução efetiva | Saída de estágio | Fallback/limite |
-|---|---|---|---|
-| `qc` | referência/adapters necessários + QC nativo | FASTQs tratados/mesclados, FastQC e MultiQC | `rnaseq_native_qc=false` usa o QC legado completo. |
-| `alignment` | QC + STAR index/alinhamento | BAM/BAI, GeneCounts, logs e manifest | provider STAR é obrigatório; desligá-lo nesse modo falha. |
-| `quant` / `quantification` | QC + Salmon index/quantificação | `quant.sf`, JSONs, `aux_info`, logs e manifest | provider Salmon é obrigatório; desligá-lo nesse modo falha. |
-| `import` | provider configurado + Import API | counts, abundance, metadata e manifest | `rnaseq_native_import=false` não possui fallback suportado. |
-| `de` / `differential_expression` | Import + preflight + DESeq2 model/contrasts/aggregate | tabelas, modelo, gráficos e manifest | `rnaseq_native_de=false` seleciona o DEG legado. |
-| `full` | caminho RNA completo até DE | estado final do ramo configurado | ainda contém adapters/wrappers nas fronteiras documentadas. |
-
-`--rnaseq_analysis_mode config|alignment|quantification|both` controla quais
-providers analíticos podem receber os FASTQs mesclados. Modos de estágio
-`alignment` e `quantification` forçam somente seu provider. Em `both`, STAR e
-Salmon são independentes; a Import API consome o método selecionado pela
-configuração autoritativa.
+Salmon é o caminho de produção. STAR só é executado por seleção explícita.
+`rnaseq_analysis_mode=both` permite o fan-out independente; a Import API usa o
+provider declarado, sem inferi-lo pelo nome dos arquivos.
 
 ## ChIP-seq
 
-| Modo | Execução/entrada | Artefatos principais | Fallback/estado |
-|---|---|---|---|
-| `qc` | metadata + FastQC/MultiQC | relatórios de reads brutos | foundation desligada cai na compatibilidade legada. |
-| `alignment` | QC + Bowtie2 index/alinhamento | BAM/BAI alinhado e métricas | foundation desligada usa o grafo legado. |
-| `post_alignment` | alinhamento + seleção/duplicatas/blacklist/QC | final BAM/BAI + manifests | exige BAM processing nativo; pode continuar para picos legados por flag explícita. |
-| `peaks` | final BAM + controle + MACS3 | peak set por réplica, métricas e manifest | `chipseq_native_peak_calling=false` chama o passo legado de picos. |
-| `peak_qc` | picos + FRiP + estatísticas | QC por réplica e agregado | com `chipseq_native_peak_qc=false`, termina depois de Peak Calling. |
-| `consensus` | Peak QC + provider escolhido | intervalos union/intersection/replicate-support | quando o conjunto nativo de flags não está habilitado, usa consensus legado. |
-| `idr` | exatamente duas réplicas narrowPeak premerged + parâmetros explícitos | manifest/status sem peak set | provider estatístico `not_implemented`; não há fallback equivalente. |
-| `differential_binding` | consensus + final BAMs + spec | counts, modelo, contrasts e agregado | flag nativa false seleciona `differential` legado. |
-| `annotation` | peak/consensus manifest + FASTA/reference manifest + GTF/GFF | annotated peaks, associações e estatísticas | flag false seleciona `annotate` legado. Não reroda picos. |
-| `tracks` | inventário de final BAMs + referência | BigWigs individuais/agregados e inventário | flag false seleciona tracks legado. Não reroda BAM processing. |
-| `report` | inventário explícito de manifests/componentes | HTML, JSON, manifest e provenance | flag false seleciona relatório legado. Não reroda produtores. |
-| `full` | configuração ChIP-seq existente | grafo completo legado | deliberadamente legado até validação final. |
+| Modo | Resultado |
+|---|---|
+| `qc` | metadata, FastQC e MultiQC |
+| `alignment` | índice e alinhamento Bowtie2 |
+| `post_alignment` | seleção, duplicatas, blacklist e BAM final |
+| `peaks` | Peak Calling por MACS3 |
+| `peak_qc` | FRiP e estatísticas |
+| `consensus` | union, intersection ou replicate support |
+| `idr` | IDR 2.0.4.2 para duas réplicas compatíveis |
+| `differential_binding` | featureCounts + DESeq2 |
+| `annotation` | associação pico–feature/gene |
+| `tracks` | BigWig e agregações declaradas |
+| `report` | relatório HTML self-contained |
+| `full` | todos os estágios nativos, com IDR opcional |
 
-`annotation`, `tracks` e `report` são consumidores standalone de artefatos já
-existentes. Seus parâmetros de inventário são obrigatórios no caminho nativo.
+Os modos standalone `annotation`, `tracks` e `report` consomem inventários
+explícitos e não redescobrem nem reexecutam produtores upstream.
 
 ## Integrative e all
 
-- `integrative`: executa o subworkflow de integração legado usando
-  `--integrative_config`.
-- `all`: inicia RNA-seq e ChIP-seq, coleta seus status e então inicia
-  Integrative. Não entrega seus artefatos por uma API semântica conjunta.
+`integrative` consome `--rna_manifest` e `--chip_manifest`, seus bundles
+`integration_artifacts/` e políticas versionadas. `all` inicia os dois ensaios
+independentemente e encaminha seus contratos terminais ao Integrative.
 
-Referências: [workflows](https://github.com/GMiguelAlves/HelixForge/tree/master/workflows),
-[`nextflow_schema.json`](https://github.com/GMiguelAlves/HelixForge/blob/master/nextflow_schema.json) e
-[execução Nextflow](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/nextflow.md).
+Veja os inputs e exemplos no [guia de workflows](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/workflows.md)
+e os tipos/defaults em [`nextflow_schema.json`](https://github.com/GMiguelAlves/HelixForge/blob/master/nextflow_schema.json).

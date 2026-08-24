@@ -1,91 +1,50 @@
 # Primeiros passos
 
-## Pré-requisitos
+## Ambiente certificado para o RC
 
-- Nextflow `>=24.10.0`, conforme `nextflow.config`;
-- Bash, usado como shell dos processos;
-- Java compatível com a versão escolhida do Nextflow;
-- ferramentas científicas no `PATH`, ou um perfil de ambiente compatível com
-  os módulos que serão executados;
-- arquivos de configuração dos workflows selecionados.
+- Linux x86_64; WSL2 é suportado para desenvolvimento;
+- Java 21;
+- Nextflow 25.10.7;
+- Git;
+- Docker para execução local containerizada, ou Slurm configurado pelo site.
 
-Clone o repositório e entre no diretório:
+Apptainer/Singularity e Conda estão declarados, mas permanecem experimentais.
+Execução nativa no Windows não é suportada.
 
 ```bash
 git clone https://github.com/GMiguelAlves/HelixForge.git
 cd HelixForge
-nextflow -version
+curl -fsSL https://get.nextflow.io | NXF_VER=25.10.7 bash
+chmod +x nextflow
+NEXTFLOW="$PWD/nextflow" bin/helixforge-doctor
 ```
 
-## Configuração
+## Primeiro smoke test
 
-Os caminhos padrão são:
-
-```text
-pipelines/rnaseq/legacy/config/pipeline_config.sh
-pipelines/chipseq/legacy/config/pipeline_config.sh
-pipelines/integrative/legacy/config/pipeline_config.sh
-```
-
-Esses arquivos continuam sendo fontes autoritativas para parâmetros ainda não
-migrados. Outro arquivo pode ser selecionado explicitamente:
+Este comando compõe os quatro workflows e produz contratos simulados. Ele não
+executa ferramentas científicas nem valida resultados biológicos.
 
 ```bash
-nextflow run . -profile local --workflow rnaseq \
-  --rnaseq_config /caminho/pipeline_config.sh \
-  --rnaseq_run_mode qc
+./nextflow run . -profile test -stub-run \
+  --workflow all \
+  --outdir results/quickstart
 ```
 
-Os parâmetros nativos estão definidos em
-[`nextflow.config`](https://github.com/GMiguelAlves/HelixForge/blob/master/nextflow.config)
-e inventariados em
-[`nextflow_schema.json`](https://github.com/GMiguelAlves/HelixForge/blob/master/nextflow_schema.json).
+## Exemplo Integrative reduzido e real
 
-## Primeira execução leve
-
-O perfil `test` reduz recursos e fornece parâmetros de fixture. `-stub-run`
-compila o grafo e cria saídas simuladas sem executar ferramentas científicas:
+O fixture é sintético, determinístico e não contém dados privados.
 
 ```bash
-nextflow run . -profile test -stub-run --workflow all
+python3 tests/integrative_workflow/prepare_fixture.py \
+  --output /tmp/helixforge-integrative-fixture
+
+./nextflow run tests/integrative_workflow/main.nf \
+  -c tests/integrative_workflow/nextflow.config \
+  --rna_manifest /tmp/helixforge-integrative-fixture/rna/rnaseq_run_manifest.json \
+  --chip_manifest /tmp/helixforge-integrative-fixture/chip/chipseq_run_manifest.json \
+  --outdir results/integrative-example
 ```
 
-Para inspecionar somente uma camada nativa de ChIP-seq:
-
-```bash
-nextflow run . -profile test -stub-run --workflow chipseq \
-  --chipseq_run_mode post_alignment
-```
-
-Para uma execução RNA-seq configurada pelo estudo:
-
-```bash
-nextflow run . -profile local --workflow rnaseq \
-  --rnaseq_config /caminho/pipeline_config.sh \
-  --rnaseq_library_protocol full_length \
-  --rnaseq_counts_from_abundance lengthScaledTPM \
-  --rnaseq_de_spec /caminho/rnaseq_de_spec.json
-```
-
-Copie e adapte
-[`assets/rnaseq_de_spec.example.json`](https://github.com/GMiguelAlves/HelixForge/blob/master/assets/rnaseq_de_spec.example.json)
-quando a execução chegar a DE.
-
-## Saídas iniciais
-
-Por padrão, resultados ficam em `results/`. Artefatos operacionais do Nextflow
-ficam em `results/pipeline_info/`:
-
-- `execution_timeline.html`;
-- `execution_trace.tsv`;
-- `execution_report.html`;
-- `pipeline_dag.html`.
-
-Use `-resume` para reutilizar tarefas cujo código, parâmetros e entradas
-continuam compatíveis com a chave de cache:
-
-```bash
-nextflow run . -profile local --workflow rnaseq -resume
-```
-
-Consulte [Execução](/GMiguelAlves/HelixForge/wiki/Execution) antes de usar containers, Conda ou Slurm.
+Antes de dados reais, leia [Workflows e modos](Workflow-Modes), prepare
+FASTQs/referências localmente e versione as especificações científicas. O
+HelixForge não baixa dados dentro do DAG científico.
