@@ -1,6 +1,6 @@
 # Primeiros passos
 
-## Ambiente certificado para o RC
+## Ambiente certificado para a v1.0.0
 
 - Linux x86_64; WSL2 é suportado para desenvolvimento;
 - Java 21;

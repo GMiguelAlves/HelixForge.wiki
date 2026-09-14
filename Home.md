@@ -1,9 +1,10 @@
 # HelixForge
 
 HelixForge é um framework reprodutível em Nextflow DSL2 para RNA-seq,
-ChIP-seq e integração de evidências moleculares entre ensaios. A versão
-candidata v1 consolida workflows nativos, contratos científicos explícitos,
-proveniência e saídas determinísticas.
+ChIP-seq e integração de evidências moleculares entre ensaios. A versão estável
+`v1.0.0` consolida workflows nativos, contratos científicos explícitos,
+proveniência e saídas determinísticas. A classificação global dos benchmarks
+congelados é `PASS_WITH_LIMITATIONS`.
 
 ## Workflows públicos
 

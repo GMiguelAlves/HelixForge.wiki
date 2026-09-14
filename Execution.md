@@ -1,6 +1,6 @@
 # Execução
 
-## Matriz de suporte do RC
+## Matriz de suporte da v1.0.0
 
 | Perfil/runtime | Estado |
 |---|---|
