@@ -39,7 +39,7 @@ mecanismo biológico.
 Saídas principais incluem `candidate_ranking.tsv`, tabelas funcionais,
 visualizações, relatório HTML e `integrative_run_manifest.json`.
 
-Referências: [Integration API](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/integration_api.md),
-[Evidence Model](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/evidence_model.md),
-[integração cross-assay](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/cross_assay_integration.md)
-e [interpretação regulatória](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/regulatory_interpretation.md).
+Referências: [Integration API](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/api/integration_api.md),
+[Evidence Model](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/api/evidence_model.md),
+[integração cross-assay](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/science/cross_assay_integration.md)
+e [interpretação regulatória](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/science/regulatory_interpretation.md).

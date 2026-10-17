@@ -37,5 +37,5 @@ canais; não são montados por varredura do diretório de resultados.
 | Semântica | JSON, TSV, matrizes e estatísticas | schema, IDs, valores e tolerância documentada |
 | Apresentação | HTML e gráficos | seções, artefatos e valores científicos; bytes podem variar |
 
-Veja os [contratos terminais](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/terminal_manifests.md)
-e o [guia de outputs](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/outputs.md).
+Veja os [contratos terminais](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/api/terminal_manifests.md)
+e o [guia de outputs](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/guides/outputs.md).

@@ -25,7 +25,8 @@
 
 ## Referência
 
+- [Release v1.2.0](https://github.com/GMiguelAlves/HelixForge/releases/tag/v1.2.0)
 - [Documentação completa](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/index.md)
-- [Limitações](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/limitations.md)
+- [Limitações](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/guides/limitations.md)
 - [Roadmap](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/roadmap.md)
-- [Licença](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/licensing.md)
+- [Licença](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/guides/licensing.md)

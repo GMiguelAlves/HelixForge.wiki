@@ -28,6 +28,6 @@ Muitas APIs separam contexto/validação, provider e agregação porque essas s�
 fronteiras reais de responsabilidade ou cache; processos vazios não são
 criados apenas para satisfazer um desenho.
 
-Referências: [contrato comum](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/module_contracts.md),
-[API pública](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/public-api.md)
-e [referência científica](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/scientific-reference.md).
+Referências: [contrato comum](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/api/module_contracts.md),
+[API pública](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/api/public-api.md)
+e [referência científica](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/science/scientific-reference.md).

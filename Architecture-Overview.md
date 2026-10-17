@@ -39,6 +39,6 @@ submetem `sbatch` ou `srun`. CPUs, memória, tempo, fila, containers e ambientes
 são preocupações de execução; parâmetros científicos permanecem explícitos e
 versionáveis.
 
-Detalhes: [arquitetura técnica](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/architecture.md),
-[API pública](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/public-api.md)
-e [contrato de módulos](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/module_contracts.md).
+Detalhes: [arquitetura técnica](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/architecture/architecture.md),
+[API pública](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/api/public-api.md)
+e [contrato de módulos](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/api/module_contracts.md).

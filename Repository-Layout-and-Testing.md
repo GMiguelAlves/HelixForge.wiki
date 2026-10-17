@@ -39,5 +39,5 @@ testes. Fixtures devem ser sintéticos ou redistribuíveis, pequenos,
 reproduzíveis e documentados. Testes sintéticos validam software, contratos e
 determinismo; não substituem benchmark biológico.
 
-Veja o [guia do desenvolvedor](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/developer-guide.md)
-e os [registros históricos de validação](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/index.md#historical-and-validation-records).
+Veja o [guia do desenvolvedor](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/guides/developer-guide.md)
+e os [registros históricos de validação](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/index.md).

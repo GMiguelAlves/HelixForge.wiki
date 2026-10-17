@@ -23,6 +23,6 @@ no workflow atual. Fixtures e produtos golden revisados podem permanecer na
   diretórios arbitrários do legado;
 - consumers usam papéis semânticos dos manifests, não nomes internos de paths.
 
-Consulte [Migrating to v1](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/migrating-to-v1.md),
-o [relatório de validação final](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/final-validation-report.md)
-e as [limitações](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/limitations.md).
+Consulte [Migrating to v1](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/guides/migrating-to-v1.md),
+o [relatório de validação final](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/validation/final-validation-report.md)
+e as [limitações](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/guides/limitations.md).

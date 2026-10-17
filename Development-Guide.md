@@ -27,7 +27,7 @@ conhecer a API; detalhes como STAR, Salmon, MACS3 ou DESeq2 permanecem no
 dispatcher/provider.
 
 Todo módulo novo segue o contrato comum descrito em
-`docs/module_contracts.md`: tuples com `meta`, canais semânticos, reports,
+`docs/api/module_contracts.md`: tuples com `meta`, canais semânticos, reports,
 versions e status; execution metadata e manifest quando exigidos pela API;
 resources/labels, container/Conda e stub declarados conforme o módulo.
 
@@ -65,7 +65,7 @@ alterações acidentais em `pipelines/*/legacy/`. Execute somente testes
 proporcionais ao risco e registre runtimes indisponíveis em vez de baixar
 ambientes pesados implicitamente.
 
-Referências: [arquitetura](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/architecture.md),
-[contratos](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/module_contracts.md),
-[mapeamento de scripts](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/script-mapping.md) e
+Referências: [arquitetura](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/architecture/architecture.md),
+[contratos](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/api/module_contracts.md),
+[mapeamento de scripts](https://github.com/GMiguelAlves/HelixForge/blob/master/docs/legacy/script-mapping.md) e
 [APIs e contratos](/GMiguelAlves/HelixForge/wiki/APIs-and-Contracts).

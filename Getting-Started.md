@@ -1,6 +1,6 @@
 # Primeiros passos
 
-## Ambiente certificado para a v1.0.0
+## Ambiente certificado para a v1.2.0
 
 - Linux x86_64; WSL2 é suportado para desenvolvimento;
 - Java 21;
@@ -14,6 +14,7 @@ Execução nativa no Windows não é suportada.
 ```bash
 git clone https://github.com/GMiguelAlves/HelixForge.git
 cd HelixForge
+git checkout v1.2.0
 curl -fsSL https://get.nextflow.io | NXF_VER=25.10.7 bash
 chmod +x nextflow
 NEXTFLOW="$PWD/nextflow" bin/helixforge-doctor
